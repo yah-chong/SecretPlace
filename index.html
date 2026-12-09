@@ -9,7 +9,7 @@
 
 <!-- ================= PWA 網頁圖示與桌面捷徑設定 ================= -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%237c3aed'/><stop offset='100%' stop-color='%23db2777'/></linearGradient><filter id='shadow'><feDropShadow dx='0' dy='12' stdDeviation='12' flood-color='%23000' flood-opacity='0.4'/></filter></defs><rect width='512' height='512' rx='110' fill='url(%23bg)'/><g filter='url(%23shadow)'><path d='M256 60C170.9 60 102 128.9 102 214c0 105.4 125.4 223.7 130.6 228.5 2.1 1.9 4.9 2.9 7.4 2.9s5.3-1 7.4-2.9C284.6 437.7 410 319.4 410 214C410 128.9 341.1 60 256 60zm0 184c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z' fill='%23ffffff'/><circle cx='256' cy='184' r='32' fill='%23db2777'/></g></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%237c3aed'/><stop offset='100%' stop-color='%23db2777'/></linearGradient></defs><rect width='512' height='512' rx='110' fill='url(%23bg)'/><path d='M256 60C170.9 60 102 128.9 102 214c0 105.4 125.4 223.7 130.6 228.5 2.1 1.9 4.9 2.9 7.4 2.9s5.3-1 7.4-2.9C284.6 437.7 410 319.4 410 214C410 128.9 341.1 60 256 60zm0 184c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60 z' fill='%23ffffff'/></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%237c3aed'/><stop offset='100%' stop-color='%23db2777'/></linearGradient></defs><rect width='512' height='512' rx='110' fill='url(%23bg)'/><path d='M256 60C170.9 60 102 128.9 102 214c0 105.4 125.4 223.7 130.6 228.5 2.1 1.9 4.9 2.9 7.4 2.9s5.3-1 7.4-2.9C284.6 437.7 410 319.4 410 214C410 128.9 341.1 60 256 60zm0 184c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z' fill='%23ffffff'/></svg>">
 <link rel="manifest" href="data:application/manifest+json;utf8,{
   %22name%22: %22揪團定位 App%22,
   %22short_name%22: %22揪團定位%22,
@@ -270,6 +270,24 @@
     padding:0 18px;font-weight:900;font-size:18px;cursor:pointer;white-space:nowrap;
   }
 
+  /* 新增站點：現場打卡 & 選相片定位按鈕 */
+  .quick-locate-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .quick-locate-btn{
+    width:100%;padding:12px 10px;border-radius:10px;
+    font-size:16px;font-weight:900;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .quick-locate-btn.checkin{
+    border:2px solid #00e676;background:#0a2916;color:#00e676;
+  }
+  .quick-locate-btn.photo{
+    border:2px solid #b388ff;background:#1d1133;color:#ea80fc;
+  }
+  .quick-locate-btn:active{transform:scale(0.98);filter:brightness(1.15);}
+  .quick-locate-status{
+    font-size:14px;font-weight:bold;color:#ffeb3b;line-height:1.4;
+  }
+
   .map-pick-trigger-btn{
     width:100%;padding:12px 14px;border-radius:10px;
     border:2px solid #00e676;background:#0a2916;color:#00e676;
@@ -322,7 +340,7 @@
     background:#1e293b;color:#e2e8f0;font-size:14px;font-weight:900;cursor:pointer;
   }
 
-  /* ---------- 行程清單卡片 ---------- */
+  /* ---------- 行程清單卡片（維持原版格式） ---------- */
   .itinerary-list-container{
     flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
     display:flex;flex-direction:column;gap:10px;
@@ -800,7 +818,14 @@
       </div>
 
       <div id="addStopBox" class="hidden" style="background:#181818;padding:12px;border-radius:10px;border-left:5px solid #ffeb3b;display:flex;flex-direction:column;gap:10px;">
-        <div style="font-size:16px;color:#ffeb3b;font-weight:900;">搜尋地點、地址或貼上座標：</div>
+        <div class="quick-locate-grid">
+          <button type="button" id="checkInStopBtn" class="quick-locate-btn checkin">📍 現場打卡</button>
+          <button type="button" id="photoPickStopBtn" class="quick-locate-btn photo">📷 選相片定位</button>
+        </div>
+        <input type="file" id="photoStopInput" accept="image/*" style="display:none">
+        <div id="quickLocateStatus" class="quick-locate-status hidden"></div>
+
+        <div style="font-size:16px;color:#ffeb3b;font-weight:900;">或搜尋地點、地址或貼上座標：</div>
         <div class="search-input-row">
           <input id="itinerarySearchInput" type="text" placeholder="例如：美濃民俗村 或 22.88, 120.54" autocomplete="off">
           <button id="itinerarySearchSubmit">搜尋</button>
@@ -908,6 +933,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1184,13 +1210,15 @@
         const parts = data.display_name.split(',').map(s => s.trim()).filter(Boolean);
         return {
           title: parts[0] || `座標位置 (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
-          sub: parts.slice(1, 4).join(', ') || `${lat.toFixed(5)}, ${lng.toFixed(5)}`
+          sub: parts.slice(1, 4).join(', ') || `${lat.toFixed(5)}, ${lng.toFixed(5)}`,
+          fullAddress: data.display_name
         };
       }
     } catch (e) {}
     return {
       title: `指定座標 (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
-      sub: `緯度 ${lat.toFixed(5)}, 經度 ${lng.toFixed(5)}`
+      sub: `緯度 ${lat.toFixed(5)}, 經度 ${lng.toFixed(5)}`,
+      fullAddress: `${lat.toFixed(5)}, ${lng.toFixed(5)}`
     };
   }
 
@@ -1756,6 +1784,82 @@
     setTargetPos(lat, lng, `第 1 站：${name}`, true, true, newStop.note);
     toast(`➕ 已插入為下一站並設為集合點：${name}`);
     focusTarget();
+  }
+
+  /* ================= 現場打卡 & 選相片定位 ================= */
+  function setQuickLocateStatus(msg, isError = false) {
+    const el = $('#quickLocateStatus');
+    el.textContent = msg;
+    el.style.color = isError ? '#ff8a80' : '#ffeb3b';
+    el.classList.toggle('hidden', !msg);
+  }
+
+  async function addStopFromCoordinate(lat, lng, sourceTag) {
+    setQuickLocateStatus(`⏳ ${sourceTag}：正在反查地點名稱與地址...`);
+    const rev = await reverseGeocodeName(lat, lng);
+    const defaultTitle = rev.title || `${sourceTag} (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+    const defaultAddress = rev.fullAddress || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+
+    setQuickLocateStatus('');
+    const stopName = prompt(`已取得${sourceTag}位置！\n地址：${defaultAddress}\n\n請確認或修改「站點名稱」：`, defaultTitle);
+    if (stopName === null) return;
+
+    const noteVal = prompt(`請輸入預計到達時間或備註（選填，預設帶入地址）：`, defaultAddress);
+    if (noteVal === null) return;
+
+    addItineraryStop(stopName.trim() || defaultTitle, lat, lng, noteVal);
+    $('#addStopBox').classList.add('hidden');
+  }
+
+  function handleLiveCheckInStop() {
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
+    setQuickLocateStatus('⏳ 正在取得目前現場 GPS 位置...');
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => addStopFromCoordinate(pos.coords.latitude, pos.coords.longitude, '現場打卡'),
+        () => {
+          if (state.myPos) {
+            addStopFromCoordinate(state.myPos.lat, state.myPos.lng, '現場打卡');
+          } else {
+            setQuickLocateStatus('❌ 無法取得 GPS 定位，請確認手機定位權限已開啟', true);
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    } else if (state.myPos) {
+      addStopFromCoordinate(state.myPos.lat, state.myPos.lng, '現場打卡');
+    } else {
+      setQuickLocateStatus('❌ 此瀏覽器不支援 GPS 定位', true);
+    }
+  }
+
+  async function handlePhotoLocateStop(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!canEditGroupData()) {
+      event.target.value = '';
+      return toast('🔒 領隊已鎖定行程編輯');
+    }
+
+    setQuickLocateStatus('⏳ 正在讀取相片中的 GPS 定位資訊...');
+    try {
+      if (typeof exifr === 'undefined' || !exifr.gps) {
+        setQuickLocateStatus('❌ 相片定位元件尚未載入完成，請稍後再試', true);
+        event.target.value = '';
+        return;
+      }
+      const gps = await exifr.gps(file);
+      if (!gps || typeof gps.latitude !== 'number' || typeof gps.longitude !== 'number') {
+        setQuickLocateStatus('⚠️ 這張相片沒有包含 GPS 座標（LINE 傳送請勾選「原圖」）', true);
+        event.target.value = '';
+        return;
+      }
+      await addStopFromCoordinate(gps.latitude, gps.longitude, '相片定位');
+    } catch (e) {
+      setQuickLocateStatus('❌ 無法解析這張相片的 GPS 資訊，請換一張試試', true);
+    }
+    event.target.value = '';
   }
 
   /* ================= 地圖點選新增站點 ================= */
@@ -3181,6 +3285,12 @@
     box.classList.toggle('hidden');
     if (!box.classList.contains('hidden')) $('#itinerarySearchInput').focus();
   });
+  $('#checkInStopBtn').addEventListener('click', handleLiveCheckInStop);
+  $('#photoPickStopBtn').addEventListener('click', () => {
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
+    $('#photoStopInput').click();
+  });
+  $('#photoStopInput').addEventListener('change', handlePhotoLocateStop);
   $('#itinerarySearchSubmit').addEventListener('click', () => searchItineraryLocation($('#itinerarySearchInput').value));
   $('#itinerarySearchInput').addEventListener('keydown', e => {
     if (e.key === 'Enter') searchItineraryLocation($('#itinerarySearchInput').value);
