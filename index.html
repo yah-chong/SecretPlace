@@ -9,7 +9,7 @@
 
 <!-- ================= PWA 網頁圖示與桌面捷徑設定 ================= -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%237c3aed'/><stop offset='100%' stop-color='%23db2777'/></linearGradient><filter id='shadow'><feDropShadow dx='0' dy='12' stdDeviation='12' flood-color='%23000' flood-opacity='0.4'/></filter></defs><rect width='512' height='512' rx='110' fill='url(%23bg)'/><g filter='url(%23shadow)'><path d='M256 60C170.9 60 102 128.9 102 214c0 105.4 125.4 223.7 130.6 228.5 2.1 1.9 4.9 2.9 7.4 2.9s5.3-1 7.4-2.9C284.6 437.7 410 319.4 410 214C410 128.9 341.1 60 256 60zm0 184c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z' fill='%23ffffff'/><circle cx='256' cy='184' r='32' fill='%23db2777'/></g></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%237c3aed'/><stop offset='100%' stop-color='%23db2777'/></linearGradient></defs><rect width='512' height='512' rx='110' fill='url(%23bg)'/><path d='M256 60C170.9 60 102 128.9 102 214c0 105.4 125.4 223.7 130.6 228.5 2.1 1.9 4.9 2.9 7.4 2.9s5.3-1 7.4-2.9C284.6 437.7 410 319.4 410 214C410 128.9 341.1 60 256 60zm0 184c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60 z' fill='%23ffffff'/></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%237c3aed'/><stop offset='100%' stop-color='%23db2777'/></linearGradient></defs><rect width='512' height='512' rx='110' fill='url(%23bg)'/><path d='M256 60C170.9 60 102 128.9 102 214c0 105.4 125.4 223.7 130.6 228.5 2.1 1.9 4.9 2.9 7.4 2.9s5.3-1 7.4-2.9C284.6 437.7 410 319.4 410 214C410 128.9 341.1 60 256 60zm0 184c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z' fill='%23ffffff'/></svg>">
 <link rel="manifest" href="data:application/manifest+json;utf8,{
   %22name%22: %22揪團定位 App%22,
   %22short_name%22: %22揪團定位%22,
@@ -29,7 +29,6 @@
   html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow:hidden;background:#000;}
   .screen{position:fixed;inset:0}
   .hidden{display:none!important}
-  body.readonly-group-edit .group-edit-only{display:none!important;}
 
   /* ---------- 加入畫面 ---------- */
   #joinScreen{
@@ -90,34 +89,11 @@
   .chip b{color:#ffeb3b;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   #leaderChip{background:#2b2100;border-color:#ffb300;color:#ffeb3b;cursor:pointer;}
   #lockIndicatorChip{background:#2b1111;border-color:#ff5252;color:#ff8a80;font-size:14px;}
-  #lockIndicatorChip.unlocked{background:#0b2416;border-color:#00e676;color:#69f0ae;}
   #myStatusChip{background:#1b2e1e;border-color:#00e676;color:#fff;max-width:92vw;cursor:pointer;}
   #myStatusChip span{color:#ffeb3b;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
   #netDot{width:11px;height:11px;border-radius:50%;background:#ff3d00;transition:.3s;flex-shrink:0;}
   #netDot.on{background:#00e676;box-shadow:0 0 8px #00e676}
-
-  /* ---------- 開關元件 (允許團員編輯) ---------- */
-  .member-edit-toggle-row{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:#1a1608;border:2px solid #ffb300;border-radius:12px;
-    padding:12px 14px;margin:0;cursor:pointer;user-select:none;letter-spacing:0;
-  }
-  .member-edit-toggle-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;}
-  .member-edit-toggle-text .title{font-size:17px;font-weight:900;color:#ffeb3b;}
-  .member-edit-toggle-text .sub{font-size:13px;color:#ddd;margin:0;font-weight:normal;line-height:1.35;}
-  .switch-wrap{position:relative;width:54px;height:30px;flex-shrink:0;display:inline-block;}
-  .switch-input{position:absolute;opacity:0;width:0;height:0;margin:0;}
-  .switch-slider{
-    position:absolute;inset:0;background:#444;border:2px solid #888;border-radius:999px;
-    transition:.2s;cursor:pointer;
-  }
-  .switch-slider::before{
-    content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;
-    background:#fff;border-radius:50%;transition:.2s;
-  }
-  .switch-input:checked + .switch-slider{background:#00c853;border-color:#69f0ae;}
-  .switch-input:checked + .switch-slider::before{transform:translateX(24px);}
 
   /* ---------- SOS 緊急求救全螢幕警示彈窗 ---------- */
   #sosAlertModal{
@@ -266,7 +242,7 @@
   }
   .modal-card{
     background:transparent;border:none;border-radius:0;padding:0;
-    display:flex;flex-direction:column;gap:11px;
+    display:flex;flex-direction:column;gap:10px;
     max-width:560px;width:100%;height:100%;margin:0 auto;
   }
 
@@ -285,22 +261,53 @@
 
   .search-input-row{display:flex;gap:8px;}
   .search-input-row input{
-    font-size:18px;padding:13px;border-radius:10px;
+    font-size:17px;padding:12px;border-radius:10px;
     border:2.5px solid #777;background:#1c1c1c;color:#fff;flex:1;
   }
   .search-input-row input:focus{border-color:#ffeb3b;background:#000;}
   .search-input-row button{
     background:#ffeb3b;color:#000;border:none;border-radius:10px;
-    padding:0 18px;font-weight:900;font-size:18px;cursor:pointer;white-space:nowrap;
+    padding:0 16px;font-weight:900;font-size:17px;cursor:pointer;white-space:nowrap;
   }
 
-  .map-pick-trigger-btn{
-    width:100%;padding:12px 14px;border-radius:10px;
-    border:2px solid #00e676;background:#0a2916;color:#00e676;
-    font-size:16px;font-weight:900;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;gap:8px;
+  /* 新增站點快速定位方式列（現場打卡 + 選相片定位 + 地圖點選） */
+  .quick-add-methods{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;
   }
-  .map-pick-trigger-btn:active{background:#134225;transform:scale(0.98);}
+  .quick-method-btn{
+    padding:11px 10px;border-radius:10px;font-size:15px;font-weight:900;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+    border:2px solid;transition:.15s;
+  }
+  .quick-method-btn.checkin{
+    background:#072919;border-color:#00e676;color:#69f0ae;
+  }
+  .quick-method-btn.photo{
+    background:#1f1135;border-color:#b388ff;color:#ea80fc;
+  }
+  .quick-method-btn.map-pick{
+    grid-column:1 / -1;
+    background:#0a2916;border-color:#00e676;color:#00e676;
+  }
+  .quick-method-btn:active{transform:scale(0.98);filter:brightness(1.15);}
+
+  .quick-stop-form{
+    background:#12151c;border:1.5px solid #334155;border-radius:10px;
+    padding:10px;display:flex;flex-direction:column;gap:8px;
+  }
+  .quick-stop-form input[type="text"]{
+    font-size:16px;padding:11px 12px;border-radius:9px;
+    border:1.5px solid #475569;background:#090c12;color:#fff;font-weight:bold;
+  }
+  .quick-stop-form input[type="text"]:focus{border-color:#00e676;}
+  .quick-add-confirm-btn{
+    width:100%;padding:11px;border-radius:9px;border:none;
+    background:#00e676;color:#000;font-size:16px;font-weight:900;cursor:pointer;
+  }
+  .quick-add-confirm-btn:active{background:#00c853;transform:scale(0.98);}
+  .stop-method-status{
+    font-size:14px;font-weight:bold;color:#ffeb3b;min-height:18px;line-height:1.35;
+  }
 
   .search-fallback-notice{
     background:#2b2100;border:1.5px solid #ffb300;color:#ffeb3b;
@@ -314,20 +321,20 @@
 
   #searchResults, #itinerarySearchResults{
     flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
-    display:flex;flex-direction:column;gap:10px;margin-top:2px;
+    display:flex;flex-direction:column;gap:8px;margin-top:2px;
   }
-  #itinerarySearchResults{max-height:36vh;}
+  #itinerarySearchResults{max-height:28vh;}
 
   .search-item{
-    background:#1a1a1a;border-bottom:2px solid #333;padding:13px 12px;border-radius:10px;
-    color:#fff;transition:.15s;display:flex;flex-direction:column;gap:8px;
+    background:#1a1a1a;border-bottom:2px solid #333;padding:12px;border-radius:10px;
+    color:#fff;transition:.15s;display:flex;flex-direction:column;gap:7px;
   }
   .search-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
-  .search-item-title{color:#ffeb3b;font-size:19px;font-weight:900;line-height:1.35;word-break:break-word;}
-  .search-item-sub{color:#ccc;font-size:14px;line-height:1.4;word-break:break-word;}
+  .search-item-title{color:#ffeb3b;font-size:18px;font-weight:900;line-height:1.35;word-break:break-word;}
+  .search-item-sub{color:#ccc;font-size:14px;line-height:1.35;word-break:break-word;}
   .search-item-dist{
     background:#003314;color:#00e676;font-size:14px;font-weight:900;
-    padding:4px 10px;border-radius:6px;white-space:nowrap;border:1.5px solid #00e676;flex-shrink:0;
+    padding:4px 9px;border-radius:6px;white-space:nowrap;border:1.5px solid #00e676;flex-shrink:0;
   }
   .search-action-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;}
   .solo-nav-btn{
@@ -346,53 +353,93 @@
     background:#1e293b;color:#e2e8f0;font-size:14px;font-weight:900;cursor:pointer;
   }
 
-  /* ---------- 行程清單卡片 ---------- */
+  /* ---------- 緊湊型可收合今日行程清單卡片 ---------- */
+  .itinerary-toolbar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:2px 0;
+  }
+  .itinerary-count-label{font-size:15px;font-weight:900;color:#cbd5e1;}
+  .itinerary-collapse-all-btn{
+    background:#1e293b;color:#ffeb3b;border:1.5px solid #475569;
+    border-radius:8px;padding:6px 11px;font-size:14px;font-weight:900;cursor:pointer;
+  }
+  .itinerary-collapse-all-btn:active{background:#334155;}
+
   .itinerary-list-container{
     flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
-    display:flex;flex-direction:column;gap:10px;
+    display:flex;flex-direction:column;gap:6px;
   }
   .itinerary-item{
-    background:#181818;border-left:6px solid #555;border-radius:10px;
-    padding:14px 12px;display:flex;flex-direction:column;gap:8px;
+    background:#171717;border-left:5px solid #64748b;border-radius:9px;
+    overflow:hidden;border-top:1px solid #2b2b2b;border-right:1px solid #2b2b2b;border-bottom:1px solid #2b2b2b;
   }
-  .itinerary-item.active-stop{border-left-color:#ff9100;background:#261b08;}
-  .itinerary-title{color:#ffffff;font-size:20px;font-weight:900;line-height:1.4;word-break:break-word;}
+  .itinerary-item.active-stop{border-left-color:#ff9100;background:#231907;}
+
+  .itinerary-header{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 11px;cursor:pointer;user-select:none;
+  }
+  .itinerary-header:active{background:rgba(255,255,255,0.05);}
+
+  .itinerary-title-wrap{
+    display:flex;align-items:center;gap:6px;flex:1;min-width:0;
+  }
+  .itinerary-title{
+    color:#ffffff;font-size:18px;font-weight:900;line-height:1.25;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .itinerary-chevron{
+    color:#cbd5e1;font-size:13px;font-weight:900;flex-shrink:0;
+    transition:transform 0.18s ease;
+  }
+  .itinerary-item.expanded .itinerary-chevron{
+    transform:rotate(180deg);color:#ffeb3b;
+  }
+
+  .itinerary-body{
+    display:none;padding:8px 11px 10px 11px;
+    border-top:1px solid #2c2c2c;background:#121212;
+    flex-direction:column;gap:7px;
+  }
+  .itinerary-item.expanded .itinerary-body{
+    display:flex;
+  }
+
   .itinerary-note-badge{
     display:inline-block;background:#2a2410;color:#ffeb3b;border:1px solid #ffb300;
-    font-size:15px;font-weight:bold;padding:4px 10px;border-radius:8px;
-    align-self:flex-start;line-height:1.4;
+    font-size:14px;font-weight:bold;padding:3px 9px;border-radius:7px;
+    align-self:flex-start;line-height:1.35;word-break:break-word;
   }
   .active-badge{
-    display:inline-block;background:#ff9100;color:#000;font-size:14px;font-weight:900;
-    padding:2px 8px;border-radius:6px;vertical-align:middle;margin-left:6px;
+    display:inline-block;background:#ff9100;color:#000;font-size:12px;font-weight:900;
+    padding:2px 6px;border-radius:5px;vertical-align:middle;flex-shrink:0;
   }
   .itinerary-bottom-row{
-    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
-    margin-top:2px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
   }
-  .itinerary-dist{color:#00e676;font-size:16px;font-weight:900;}
-  .itinerary-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .itinerary-dist{color:#00e676;font-size:15px;font-weight:900;}
+  .itinerary-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
   .itinerary-move-btn{
-    background:#2b2b2b;color:#ffeb3b;border:1.5px solid #666;
-    padding:8px 10px;border-radius:8px;font-size:15px;font-weight:900;
+    background:#262626;color:#ffeb3b;border:1.5px solid #555;
+    padding:7px 9px;border-radius:7px;font-size:14px;font-weight:900;
     cursor:pointer;line-height:1;
   }
   .itinerary-move-btn:disabled{opacity:0.28;color:#888;border-color:#444;cursor:not-allowed;}
   .itinerary-move-btn:not(:disabled):active{background:#444;}
   .itinerary-edit-btn{
-    background:#1f2a38;color:#82b1ff;border:1.5px solid #448aff;
-    padding:8px 10px;border-radius:8px;font-size:15px;font-weight:900;
+    background:#1b2838;color:#82b1ff;border:1.5px solid #448aff;
+    padding:7px 9px;border-radius:7px;font-size:14px;font-weight:900;
     cursor:pointer;white-space:nowrap;
   }
   .itinerary-edit-btn:active{background:#2c3e50;}
   .itinerary-set-btn{
-    background:#00e676;color:#000;border:none;padding:9px 13px;border-radius:8px;
-    font-size:15px;font-weight:900;cursor:pointer;white-space:nowrap;
+    background:#00e676;color:#000;border:none;padding:8px 11px;border-radius:7px;
+    font-size:14px;font-weight:900;cursor:pointer;white-space:nowrap;
   }
   .itinerary-set-btn:active{background:#00c853;transform:scale(0.96);}
   .itinerary-del-btn{
-    background:#3a1212;color:#ff6e6e;border:1.5px solid #ff5252;padding:8px 10px;border-radius:8px;
-    font-size:15px;font-weight:900;cursor:pointer;white-space:nowrap;
+    background:#361010;color:#ff6e6e;border:1.5px solid #ff5252;padding:7px 9px;border-radius:7px;
+    font-size:14px;font-weight:900;cursor:pointer;white-space:nowrap;
   }
   .itinerary-del-btn:active{background:#5a1a1a;}
 
@@ -401,10 +448,7 @@
     background:#181818;border:2px solid #ffb300;border-radius:14px;padding:15px;
     display:flex;flex-direction:column;gap:10px;
   }
-  .leader-switch-row{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    margin:0;cursor:pointer;user-select:none;letter-spacing:0;
-  }
+  .leader-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
   .rollcall-status-card{
     background:#141e26;border:2px solid #2979ff;border-radius:12px;padding:12px;
     display:flex;flex-direction:column;gap:8px;
@@ -461,8 +505,8 @@
   }
 
   .close-modal-btn{
-    background:#2b2b2b;color:#fff;border:2px solid #777;padding:15px;border-radius:12px;
-    font-weight:900;font-size:19px;cursor:pointer;text-align:center;margin-top:auto;
+    background:#2b2b2b;color:#fff;border:2px solid #777;padding:14px;border-radius:12px;
+    font-weight:900;font-size:18px;cursor:pointer;text-align:center;margin-top:auto;
   }
   .close-modal-btn:active{background:#444;}
 
@@ -665,7 +709,7 @@
       <input type="checkbox" id="leaderCheckbox">
       <div class="leader-check-text">
         👑 我是領隊 / 活動發起人
-        <span class="leader-check-sub">管理行程編輯權限（開放/關閉團員編輯）、發起全體點名簽到</span>
+        <span class="leader-check-sub">開啟鎖定行程防誤刪、發起全體點名簽到</span>
       </div>
     </label>
 
@@ -682,7 +726,7 @@
     <div class="chip"><span class="lbl">代號</span><b id="topCode">—</b></div>
     <div class="chip"><span id="netDot"></span><span class="lbl">上線</span><b id="topCount">1</b></div>
     <div class="chip hidden" id="leaderChip" title="點擊開啟領隊管理面板">👑 領隊</div>
-    <div class="chip hidden" id="lockIndicatorChip" title="目前行程與集合點編輯權限狀態">🔒 僅領隊編輯</div>
+    <div class="chip hidden" id="lockIndicatorChip" title="領隊已鎖定行程與集合點，防止誤操作">🔒 已鎖定編輯</div>
     <div class="chip hidden" id="myStatusChip" title="點擊修改目前狀態">💬 <span id="myStatusText"></span></div>
   </div>
 
@@ -753,17 +797,13 @@
       <h3 style="margin:0;color:#ffb300;font-size:23px;font-weight:900;">👑 領隊 / 發起人專屬管理</h3>
 
       <div class="leader-box">
-        <label class="leader-switch-row" for="leaderMemberEditToggle">
+        <div class="leader-switch-row">
           <div>
-            <div style="font-size:19px;font-weight:900;color:#fff;">✏️ 允許團員編輯行程與集合點</div>
-            <div style="font-size:14px;color:#ccc;margin-top:4px;line-height:1.4;">預設僅限領隊可新增、修改、刪除行程或變更集合點。開啟後，所有團員皆可共同編輯。</div>
+            <div style="font-size:19px;font-weight:900;color:#fff;">🔒 鎖定行程與集合點</div>
+            <div style="font-size:14px;color:#ccc;margin-top:4px;line-height:1.4;">開啟後，只有領隊可以新增/刪除行程、調整順序或變更集合點，防止團員誤按。</div>
           </div>
-          <div class="switch-wrap">
-            <input type="checkbox" id="leaderMemberEditToggle" class="switch-input">
-            <span class="switch-slider"></span>
-          </div>
-        </label>
-        <div id="leaderMemberEditStatus" style="font-size:15px;font-weight:900;color:#ff8a80;">🔒 目前：僅限領隊編輯</div>
+          <button id="toggleLockBtn" style="background:#333;color:#fff;border:2px solid #888;padding:12px 16px;border-radius:10px;font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap;">目前：未鎖定</button>
+        </div>
       </div>
 
       <div class="leader-box" style="border-color:#2979ff;">
@@ -822,38 +862,45 @@
   <div id="itineraryModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <h3 style="margin:0;color:#ff9100;font-size:23px;font-weight:900;">📅 今日行程清單</h3>
-        <button id="addStopToggleBtn" style="background:#ff9100;color:#000;border:none;padding:10px 14px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;white-space:nowrap;">＋ 新增站點</button>
+        <h3 style="margin:0;color:#ff9100;font-size:22px;font-weight:900;">📅 今日行程清單</h3>
+        <button id="addStopToggleBtn" style="background:#ff9100;color:#000;border:none;padding:9px 13px;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer;white-space:nowrap;">＋ 新增站點</button>
       </div>
 
-      <!-- 領隊專用：允許團員編輯開關 -->
-      <label id="itineraryMemberEditRow" class="member-edit-toggle-row hidden" for="itineraryMemberEditToggle">
-        <div class="member-edit-toggle-text">
-          <span class="title">👑 允許團員編輯</span>
-          <span class="sub" id="itineraryMemberEditSub">目前關閉：僅限領隊可新增、修改、刪除</span>
-        </div>
-        <div class="switch-wrap">
-          <input type="checkbox" id="itineraryMemberEditToggle" class="switch-input">
-          <span class="switch-slider"></span>
-        </div>
-      </label>
-
-      <div id="itineraryLockedHint" class="hidden" style="background:#2b1111;border:1.5px solid #ff5252;color:#ff8a80;padding:10px 12px;border-radius:10px;font-size:15px;font-weight:bold;">
-        🔒 目前僅限領隊編輯行程與集合點（團員僅供檢視與導航）。
+      <div id="itineraryLockedHint" class="hidden" style="background:#2b1111;border:1.5px solid #ff5252;color:#ff8a80;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:bold;">
+        🔒 領隊已開啟「防誤操作鎖定」，目前僅供檢視與導航。
       </div>
 
-      <div id="addStopBox" class="hidden" style="background:#181818;padding:12px;border-radius:10px;border-left:5px solid #ffeb3b;display:flex;flex-direction:column;gap:10px;">
-        <div style="font-size:16px;color:#ffeb3b;font-weight:900;">搜尋地點、地址或貼上座標：</div>
+      <div id="addStopBox" class="hidden" style="background:#181818;padding:10px;border-radius:10px;border-left:5px solid #ffeb3b;display:flex;flex-direction:column;gap:8px;">
+        <div class="quick-add-methods">
+          <button type="button" id="checkInStopBtn" class="quick-method-btn checkin">📍 現場打卡</button>
+          <button type="button" id="photoPickStopBtn" class="quick-method-btn photo">📷 選相片定位</button>
+          <button type="button" id="pickOnMapBtn" class="quick-method-btn map-pick">🗺️ 在地圖上點選位置</button>
+        </div>
+        <input type="file" id="photoStopInput" accept="image/*" style="display:none">
+
+        <div id="stopMethodStatus" class="stop-method-status"></div>
+
+        <div class="quick-stop-form">
+          <input id="quickStopNameInput" type="text" placeholder="站點大標題（例如：黑門市場 / 現場打卡點）" autocomplete="off">
+          <input id="quickStopAddressInput" type="text" placeholder="自動帶入地址／座標，或輸入時間備註（選填）" autocomplete="off">
+          <button type="button" id="quickStopAddBtn" class="quick-add-confirm-btn">＋ 確認加入此站點</button>
+        </div>
+
+        <div style="font-size:14px;color:#ffeb3b;font-weight:900;">或輸入關鍵字／地址搜尋帶入：</div>
         <div class="search-input-row">
           <input id="itinerarySearchInput" type="text" placeholder="例如：美濃民俗村 或 22.88, 120.54" autocomplete="off">
           <button id="itinerarySearchSubmit">搜尋</button>
         </div>
-        <button id="pickOnMapBtn" class="map-pick-trigger-btn">🗺️ 地址找不到？直接在地圖上點選位置</button>
         <div id="itinerarySearchResults"></div>
       </div>
 
+      <div class="itinerary-toolbar">
+        <span class="itinerary-count-label" id="itineraryCountLabel">共 0 站（點標題展開/收合）</span>
+        <button type="button" id="toggleAllItineraryBtn" class="itinerary-collapse-all-btn">全部展開</button>
+      </div>
+
       <div id="itineraryListContainer" class="itinerary-list-container">
-        <div style="color:#ccc;font-size:18px;text-align:center;padding:30px 10px;">目前尚無行程站點，請領隊點擊上方「＋ 新增站點」！</div>
+        <div style="color:#ccc;font-size:17px;text-align:center;padding:24px 10px;">目前尚無行程站點，請點擊上方「＋ 新增站點」！</div>
       </div>
 
       <button id="closeItineraryModal" class="close-modal-btn">關閉行程清單</button>
@@ -951,6 +998,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1040,8 +1088,10 @@
     myStatus: '',
     itinerary: [],
     itineraryUpdatedAt: 0,
+    pendingQuickCoord: null,
+    allItineraryExpanded: false,
     isLeader: false,
-    allowMemberEdit: false,
+    isLocked: false,
     activeRollcallId: null,
     myRollcallAckId: null,
     isPickingMapForStop: false,
@@ -1227,13 +1277,15 @@
         const parts = data.display_name.split(',').map(s => s.trim()).filter(Boolean);
         return {
           title: parts[0] || `座標位置 (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
-          sub: parts.slice(1, 4).join(', ') || `${lat.toFixed(5)}, ${lng.toFixed(5)}`
+          sub: parts.slice(1, 4).join(', ') || `${lat.toFixed(5)}, ${lng.toFixed(5)}`,
+          fullAddress: data.display_name
         };
       }
     } catch (e) {}
     return {
       title: `指定座標 (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
-      sub: `緯度 ${lat.toFixed(5)}, 經度 ${lng.toFixed(5)}`
+      sub: `緯度 ${lat.toFixed(5)}, 經度 ${lng.toFixed(5)}`,
+      fullAddress: `${lat.toFixed(5)}, ${lng.toFixed(5)}`
     };
   }
 
@@ -1753,8 +1805,8 @@
         <div class="search-item-sub">${esc(item.sub)}</div>
         <div class="search-action-bar">
           <button type="button" class="solo-nav-btn">🧭 僅自己導航</button>
-          <button type="button" class="insert-next-btn group-edit-only">➕ 插入下一站</button>
-          <button type="button" class="set-target-only-btn group-edit-only">🚩 設集合點</button>
+          <button type="button" class="insert-next-btn">➕ 插入下一站</button>
+          <button type="button" class="set-target-only-btn">🚩 設集合點</button>
         </div>
       `;
 
@@ -1766,14 +1818,13 @@
 
       div.querySelector('.insert-next-btn').addEventListener('click', (e) => {
         e.stopPropagation();
-        if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
+        if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
         insertStopAsNext(item.title, item.lat, item.lng, '臨時補給/停靠');
         $('#searchModal').classList.add('hidden');
       });
 
       div.querySelector('.set-target-only-btn').addEventListener('click', (e) => {
         e.stopPropagation();
-        if (!canEditGroupData()) return toast('🔒 目前僅限領隊變更集合點');
         setTargetPos(item.lat, item.lng, item.title, true);
         $('#searchModal').classList.add('hidden');
         focusTarget();
@@ -1784,13 +1835,14 @@
   }
 
   function insertStopAsNext(name, lat, lng, note) {
-    if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
     const newStop = {
       id: 's' + Math.random().toString(36).slice(2, 8),
       name,
       lat,
       lng,
-      note: (note || '').trim()
+      note: (note || '').trim(),
+      expanded: false
     };
     state.itinerary.unshift(newStop);
     state.itineraryUpdatedAt = Date.now();
@@ -1802,9 +1854,118 @@
     focusTarget();
   }
 
+  /* ================= 現場打卡 & 選相片定位 ================= */
+  function setStopMethodStatus(msg, isErr = false) {
+    const el = $('#stopMethodStatus');
+    el.style.color = isErr ? '#ff8a80' : '#00e676';
+    el.textContent = msg;
+  }
+
+  async function applyCoordToQuickStopForm(lat, lng, sourceLabel) {
+    state.pendingQuickCoord = { lat, lng };
+    setStopMethodStatus(`⏳ ${sourceLabel}：正在反查地址與地點名稱...`);
+    const rev = await reverseGeocodeName(lat, lng);
+    const nameInput = $('#quickStopNameInput');
+    const addrInput = $('#quickStopAddressInput');
+
+    if (!nameInput.value.trim()) {
+      nameInput.value = rev.title || `${sourceLabel} (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+    }
+    addrInput.value = rev.fullAddress || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    setStopMethodStatus(`✅ ${sourceLabel}已帶入地址！可修改名稱或按「確認加入此站點」`);
+  }
+
+  function handleCheckInForStop() {
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
+    setStopMethodStatus('⏳ 正在取得目前現場 GPS 位置...');
+
+    const finishWithPos = (lat, lng) => applyCoordToQuickStopForm(lat, lng, '📍 現場打卡');
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => finishWithPos(pos.coords.latitude, pos.coords.longitude),
+        () => {
+          if (state.myPos) finishWithPos(state.myPos.lat, state.myPos.lng);
+          else setStopMethodStatus('❌ 無法取得目前 GPS 位置，請確認定位權限', true);
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    } else if (state.myPos) {
+      finishWithPos(state.myPos.lat, state.myPos.lng);
+    } else {
+      setStopMethodStatus('❌ 此瀏覽器不支援 GPS 定位', true);
+    }
+  }
+
+  async function handlePhotoSelectedForStop(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!canEditGroupData()) {
+      event.target.value = '';
+      return toast('🔒 領隊已鎖定行程編輯');
+    }
+
+    setStopMethodStatus('⏳ 正在讀取相片 GPS 定位資訊...');
+    try {
+      if (typeof exifr === 'undefined' || !exifr.gps) {
+        setStopMethodStatus('❌ 相片定位元件載入中，請稍後再試', true);
+        event.target.value = '';
+        return;
+      }
+      const gps = await exifr.gps(file);
+      if (!gps || typeof gps.latitude !== 'number' || typeof gps.longitude !== 'number') {
+        setStopMethodStatus('⚠️ 這張相片沒有 GPS 定位資訊（LINE 傳送請選原圖）', true);
+        event.target.value = '';
+        return;
+      }
+      await applyCoordToQuickStopForm(gps.latitude, gps.longitude, '📷 相片定位');
+    } catch (e) {
+      setStopMethodStatus('❌ 無法解析此相片的 GPS 資訊', true);
+    }
+    event.target.value = '';
+  }
+
+  async function handleConfirmQuickStop() {
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
+    const rawName = $('#quickStopNameInput').value.trim();
+    const rawAddrOrNote = $('#quickStopAddressInput').value.trim();
+
+    if (state.pendingQuickCoord) {
+      const { lat, lng } = state.pendingQuickCoord;
+      const finalName = rawName || rawAddrOrNote || `打卡站點 (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+      addItineraryStop(finalName, lat, lng, rawAddrOrNote);
+      state.pendingQuickCoord = null;
+      $('#quickStopNameInput').value = '';
+      $('#quickStopAddressInput').value = '';
+      setStopMethodStatus('');
+      $('#addStopBox').classList.add('hidden');
+      return;
+    }
+
+    const queryText = rawAddrOrNote || rawName;
+    if (!queryText) {
+      return toast('請先使用「現場打卡／選相片定位」，或輸入站點名稱與地址');
+    }
+
+    setStopMethodStatus('🔍 正在解析地址／地點並加入行程...');
+    const { items } = await smartSearchPlaces(queryText, 1);
+    if (items && items.length > 0) {
+      const hit = items[0];
+      const finalName = rawName || hit.title;
+      const noteText = (rawAddrOrNote && rawAddrOrNote !== finalName) ? rawAddrOrNote : '';
+      addItineraryStop(finalName, hit.lat, hit.lng, noteText);
+      $('#quickStopNameInput').value = '';
+      $('#quickStopAddressInput').value = '';
+      setStopMethodStatus('');
+      $('#addStopBox').classList.add('hidden');
+    } else {
+      setStopMethodStatus('⚠️ 找不到此地址座標，建議改用「搜尋」或「在地圖上點選位置」', true);
+    }
+  }
+
   /* ================= 地圖點選新增站點 ================= */
   function startMapPickMode() {
-    if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
     if (!state.map) return toast('地圖尚未載入完成，請稍候');
 
     state.isPickingMapForStop = true;
@@ -1872,74 +2033,38 @@
 
   /* ================= 領隊權限與點名 ================= */
   function canEditGroupData() {
-    return state.isLeader || state.allowMemberEdit;
-  }
-
-  function setAllowMemberEdit(allow) {
-    if (!state.isLeader) return;
-    state.allowMemberEdit = !!allow;
-    updateLockUI();
-    broadcastControlState(true);
-    toast(state.allowMemberEdit ? '✏️ 已開啟「允許團員編輯」行程與集合點' : '🔒 已關閉團員編輯，恢復僅限領隊編輯');
+    return !state.isLocked || state.isLeader;
   }
 
   function updateLockUI() {
     const lockChip = $('#lockIndicatorChip');
-    const leaderToggle = $('#leaderMemberEditToggle');
-    const leaderStatus = $('#leaderMemberEditStatus');
-    const itineraryMemberRow = $('#itineraryMemberEditRow');
-    const itineraryToggle = $('#itineraryMemberEditToggle');
-    const itinerarySub = $('#itineraryMemberEditSub');
+    const toggleBtn = $('#toggleLockBtn');
     const addStopBtn = $('#addStopToggleBtn');
     const lockedHint = $('#itineraryLockedHint');
     const clearTargetBtn = $('#clearTargetBtn');
 
-    const memberReadonly = !canEditGroupData();
-    document.body.classList.toggle('readonly-group-edit', memberReadonly);
-
-    if (state.joined) {
+    if (state.isLocked) {
       lockChip.classList.remove('hidden');
-      if (state.allowMemberEdit) {
-        lockChip.textContent = '✏️ 團員可編輯';
-        lockChip.title = '領隊已開放團員編輯行程與集合點';
-        lockChip.classList.add('unlocked');
-      } else {
-        lockChip.textContent = '🔒 僅領隊編輯';
-        lockChip.title = '目前僅限領隊可編輯行程與集合點';
-        lockChip.classList.remove('unlocked');
+      if (toggleBtn) {
+        toggleBtn.textContent = '🔒 目前：已鎖定';
+        toggleBtn.style.background = '#d32f2f';
+        toggleBtn.style.borderColor = '#ff8a80';
       }
-    }
-
-    if (leaderToggle) leaderToggle.checked = state.allowMemberEdit;
-    if (leaderStatus) {
-      if (state.allowMemberEdit) {
-        leaderStatus.textContent = '✏️ 目前：已開啟，所有團員皆可共同編輯';
-        leaderStatus.style.color = '#69f0ae';
-      } else {
-        leaderStatus.textContent = '🔒 目前：關閉中，僅限領隊編輯';
-        leaderStatus.style.color = '#ff8a80';
+      const memberReadonly = !state.isLeader;
+      addStopBtn.classList.toggle('hidden', memberReadonly);
+      lockedHint.classList.toggle('hidden', !memberReadonly);
+      clearTargetBtn.classList.toggle('hidden', memberReadonly);
+    } else {
+      lockChip.classList.add('hidden');
+      if (toggleBtn) {
+        toggleBtn.textContent = '🔓 目前：未鎖定';
+        toggleBtn.style.background = '#2e7d32';
+        toggleBtn.style.borderColor = '#00e676';
       }
+      addStopBtn.classList.remove('hidden');
+      lockedHint.classList.add('hidden');
+      clearTargetBtn.classList.remove('hidden');
     }
-
-    if (itineraryMemberRow) {
-      itineraryMemberRow.classList.toggle('hidden', !state.isLeader);
-    }
-    if (itineraryToggle) itineraryToggle.checked = state.allowMemberEdit;
-    if (itinerarySub) {
-      itinerarySub.textContent = state.allowMemberEdit
-        ? '目前開啟：全體團員皆可新增、修改、刪除'
-        : '目前關閉：僅限領隊可新增、修改、刪除';
-    }
-
-    addStopBtn.classList.toggle('hidden', memberReadonly);
-    lockedHint.classList.toggle('hidden', !memberReadonly);
-    clearTargetBtn.classList.toggle('hidden', memberReadonly);
-
-    if (memberReadonly) {
-      $('#addStopBox').classList.add('hidden');
-      if (state.isPickingMapForStop) stopMapPickMode();
-    }
-
     renderItineraryList();
   }
 
@@ -1947,8 +2072,7 @@
     if (!state.client || !state.client.connected) return;
     const msg = JSON.stringify({
       type: 'group_control',
-      allowMemberEdit: state.allowMemberEdit,
-      isLocked: !state.allowMemberEdit,
+      isLocked: state.isLocked,
       activeRollcallId: state.activeRollcallId,
       senderId: state.id,
       leaderName: state.nickname
@@ -2033,8 +2157,9 @@
   function saveLocalCache() {
     if (!state.code) return;
     try {
+      const cleanItinerary = state.itinerary.map(({ expanded, ...rest }) => rest);
       localStorage.setItem('geoact_cache_' + state.code, JSON.stringify({
-        itinerary: state.itinerary,
+        itinerary: cleanItinerary,
         itineraryUpdatedAt: state.itineraryUpdatedAt,
         targetPos: state.targetPos,
         targetName: state.targetName,
@@ -2050,7 +2175,7 @@
       if (!raw) return;
       const cache = JSON.parse(raw);
       if (Array.isArray(cache.itinerary) && cache.itinerary.length > 0) {
-        state.itinerary = cache.itinerary;
+        state.itinerary = cache.itinerary.map(item => ({ ...item, expanded: false }));
         state.itineraryUpdatedAt = cache.itineraryUpdatedAt || Date.now();
         renderItineraryList();
       }
@@ -2229,21 +2354,38 @@
   $('#hideParkingBtn').addEventListener('click', e => { e.stopPropagation(); hidePersonalParking(); });
   $('#clearParkingBtn').addEventListener('click', e => { e.stopPropagation(); clearPersonalParking(); });
 
-  /* ================= 今日行程管理 ================= */
+  /* ================= 今日行程管理（緊湊收合保留大標題） ================= */
+  function toggleStopExpand(idx) {
+    const stop = state.itinerary[idx];
+    if (!stop) return;
+    stop.expanded = !stop.expanded;
+    renderItineraryList();
+  }
+
+  function toggleAllItineraryExpand() {
+    state.allItineraryExpanded = !state.allItineraryExpanded;
+    state.itinerary.forEach(s => { s.expanded = state.allItineraryExpanded; });
+    $('#toggleAllItineraryBtn').textContent = state.allItineraryExpanded ? '全部收合' : '全部展開';
+    renderItineraryList();
+  }
+
   function renderItineraryList() {
     const container = $('#itineraryListContainer');
-    const editable = canEditGroupData();
+    const countLabel = $('#itineraryCountLabel');
+    if (countLabel) {
+      countLabel.textContent = `共 ${state.itinerary.length} 站（點標題展開/收合）`;
+    }
 
     if (!state.itinerary.length) {
-      container.innerHTML = editable
-        ? '<div style="color:#ccc;font-size:18px;text-align:center;padding:30px 10px;">目前尚無行程站點，請點擊上方「＋ 新增站點」！</div>'
-        : '<div style="color:#ccc;font-size:18px;text-align:center;padding:30px 10px;">目前領隊尚未新增行程站點。</div>';
+      container.innerHTML = '<div style="color:#ccc;font-size:17px;text-align:center;padding:24px 10px;">目前尚無行程站點，請點擊上方「＋ 新增站點」！</div>';
       return;
     }
 
+    const editable = canEditGroupData();
     container.innerHTML = '';
 
     state.itinerary.forEach((stop, idx) => {
+      const isExpanded = !!stop.expanded;
       const isActive = state.targetPos &&
                        Math.abs(state.targetPos.lat - stop.lat) < 0.0001 &&
                        Math.abs(state.targetPos.lng - stop.lng) < 0.0001;
@@ -2252,19 +2394,29 @@
         : '距離計算中...';
 
       const card = document.createElement('div');
-      card.className = `itinerary-item ${isActive ? 'active-stop' : ''}`;
+      card.className = `itinerary-item ${isActive ? 'active-stop' : ''} ${isExpanded ? 'expanded' : ''}`;
 
+      const activeBadgeHtml = isActive ? '<span class="active-badge">集合中</span>' : '';
       const noteHtml = stop.note ? `<div class="itinerary-note-badge">🕒 ${esc(stop.note)}</div>` : '';
+
       card.innerHTML = `
-        <div class="itinerary-title">
-          第 ${idx + 1} 站：${esc(stop.name)}${isActive ? '<span class="active-badge">集合中</span>' : ''}
+        <div class="itinerary-header" title="點擊展開或收合此站詳情">
+          <div class="itinerary-title-wrap">
+            <div class="itinerary-title">第 ${idx + 1} 站：${esc(stop.name)}</div>
+            ${activeBadgeHtml}
+          </div>
+          <span class="itinerary-chevron">▼</span>
         </div>
-        ${noteHtml}
-        <div class="itinerary-bottom-row">
-          <div class="itinerary-dist">${distText}</div>
-          <div class="itinerary-actions"></div>
+        <div class="itinerary-body">
+          ${noteHtml}
+          <div class="itinerary-bottom-row">
+            <div class="itinerary-dist">${distText}</div>
+            <div class="itinerary-actions"></div>
+          </div>
         </div>
       `;
+
+      card.querySelector('.itinerary-header').addEventListener('click', () => toggleStopExpand(idx));
 
       const actionsEl = card.querySelector('.itinerary-actions');
       if (editable) {
@@ -2273,29 +2425,29 @@
         upBtn.textContent = '⬆️';
         upBtn.title = '往上移一站';
         upBtn.disabled = idx === 0;
-        upBtn.addEventListener('click', () => moveItineraryStop(idx, -1));
+        upBtn.addEventListener('click', e => { e.stopPropagation(); moveItineraryStop(idx, -1); });
 
         const downBtn = document.createElement('button');
         downBtn.className = 'itinerary-move-btn';
         downBtn.textContent = '⬇️';
         downBtn.title = '往下移一站';
         downBtn.disabled = idx === state.itinerary.length - 1;
-        downBtn.addEventListener('click', () => moveItineraryStop(idx, 1));
+        downBtn.addEventListener('click', e => { e.stopPropagation(); moveItineraryStop(idx, 1); });
 
         const editBtn = document.createElement('button');
         editBtn.className = 'itinerary-edit-btn';
         editBtn.textContent = '✏️ 備註';
-        editBtn.addEventListener('click', () => editItineraryNote(idx));
+        editBtn.addEventListener('click', e => { e.stopPropagation(); editItineraryNote(idx); });
 
         const setBtn = document.createElement('button');
         setBtn.className = 'itinerary-set-btn';
         setBtn.textContent = '設為集合點';
-        setBtn.addEventListener('click', () => selectItineraryStop(idx));
+        setBtn.addEventListener('click', e => { e.stopPropagation(); selectItineraryStop(idx); });
 
         const delBtn = document.createElement('button');
         delBtn.className = 'itinerary-del-btn';
         delBtn.textContent = '刪除';
-        delBtn.addEventListener('click', () => removeItineraryStop(idx));
+        delBtn.addEventListener('click', e => { e.stopPropagation(); removeItineraryStop(idx); });
 
         actionsEl.append(upBtn, downBtn, editBtn, setBtn, delBtn);
       } else {
@@ -2304,7 +2456,7 @@
         navBtn.style.background = '#448aff';
         navBtn.style.color = '#fff';
         navBtn.textContent = '🧭 導航前往';
-        navBtn.addEventListener('click', () => openSmartNavigation(stop.lat, stop.lng, stop.name));
+        navBtn.addEventListener('click', e => { e.stopPropagation(); openSmartNavigation(stop.lat, stop.lng, stop.name); });
         actionsEl.appendChild(navBtn);
       }
 
@@ -2313,7 +2465,7 @@
   }
 
   function editItineraryNote(idx) {
-    if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
     const stop = state.itinerary[idx];
     if (!stop) return;
     const newNote = prompt(`編輯「${stop.name}」的時間與備註：`, stop.note || '');
@@ -2327,7 +2479,7 @@
   }
 
   function moveItineraryStop(idx, direction) {
-    if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
     const targetIdx = idx + direction;
     if (targetIdx < 0 || targetIdx >= state.itinerary.length) return;
     const temp = state.itinerary[idx];
@@ -2341,7 +2493,7 @@
   }
 
   function selectItineraryStop(idx) {
-    if (!canEditGroupData()) return toast('🔒 目前僅限領隊變更集合點');
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定集合點變更');
     const stop = state.itinerary[idx];
     if (!stop) return;
     setTargetPos(stop.lat, stop.lng, `第 ${idx + 1} 站：${stop.name}`, true, true, stop.note || '');
@@ -2350,7 +2502,7 @@
   }
 
   function removeItineraryStop(idx) {
-    if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
     state.itinerary.splice(idx, 1);
     state.itineraryUpdatedAt = Date.now();
     saveLocalCache();
@@ -2360,8 +2512,15 @@
   }
 
   function addItineraryStop(name, lat, lng, note) {
-    if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
-    state.itinerary.push({ id: 's' + Math.random().toString(36).slice(2, 8), name, lat, lng, note: (note || '').trim() });
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
+    state.itinerary.push({
+      id: 's' + Math.random().toString(36).slice(2, 8),
+      name,
+      lat,
+      lng,
+      note: (note || '').trim(),
+      expanded: false
+    });
     state.itineraryUpdatedAt = Date.now();
     saveLocalCache();
     broadcastItinerary(true);
@@ -2374,19 +2533,19 @@
 
   function broadcastItinerary(useRetain) {
     if (!state.client || !state.client.connected) return;
+    const cleanList = state.itinerary.map(({ expanded, ...rest }) => rest);
     state.client.publish(state.itineraryTopic, JSON.stringify({
       type: 'sync_itinerary',
-      list: state.itinerary,
+      list: cleanList,
       updatedAt: state.itineraryUpdatedAt,
       senderId: state.id
     }), { qos: 0, retain: !!useRetain });
   }
 
   async function searchItineraryLocation(query) {
-    if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
     if (!query.trim()) return toast('請輸入要搜尋的景點名稱或地址');
     const resultsEl = $('#itinerarySearchResults');
-    resultsEl.innerHTML = '<div style="color:#ffeb3b;font-size:16px;text-align:center;padding:12px;">🔍 正在智慧檢索與比對距離...</div>';
+    resultsEl.innerHTML = '<div style="color:#ffeb3b;font-size:15px;text-align:center;padding:10px;">🔍 正在智慧檢索與比對距離...</div>';
 
     try {
       const { items, fallbackUsed } = await smartSearchPlaces(query, 8);
@@ -2394,9 +2553,9 @@
 
       if (!items.length) {
         resultsEl.innerHTML = `
-          <div style="color:#ff8a80;font-size:16px;text-align:center;padding:12px;line-height:1.6;">
+          <div style="color:#ff8a80;font-size:15px;text-align:center;padding:10px;line-height:1.5;">
             找不到「${esc(query)}」的相關位置。<br>
-            <span style="color:#ccc;font-size:14px;">建議改搜「附近地標/店名」，或直接點擊上方「🗺️ 地址找不到？直接在地圖上點選位置」！</span>
+            <span style="color:#ccc;font-size:13px;">可改用「現場打卡」、「選相片定位」或「在地圖上點選位置」！</span>
           </div>`;
         return;
       }
@@ -2421,11 +2580,10 @@
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div class="search-item-sub" style="flex:1;">${esc(item.sub)}</div>
-            <span style="color:#ff9100;font-size:16px;font-weight:900;white-space:nowrap;">＋ 加入行程</span>
+            <span style="color:#ff9100;font-size:15px;font-weight:900;white-space:nowrap;">＋ 加入行程</span>
           </div>
         `;
         div.addEventListener('click', () => {
-          if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
           const noteVal = prompt(`已決定站點「${item.title}」。\n請輸入預計到達時間或備註（選填，可直接按確定略過）：`, '');
           if (noteVal === null) return;
           addItineraryStop(item.title, item.lat, item.lng, noteVal);
@@ -2550,7 +2708,7 @@
 
     state.map.on('contextmenu', e => {
       if (state.isPickingMapForStop) return;
-      if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯集合點');
+      if (!canEditGroupData()) return toast('🔒 領隊已鎖定集合點變更');
       setTargetPos(e.latlng.lat, e.latlng.lng, '自訂地點', true);
     });
 
@@ -2649,7 +2807,7 @@
   }
 
   function setTargetPos(lat, lng, name, broadcast, useRetain = true, note = '') {
-    if (broadcast && !canEditGroupData()) return toast('🔒 目前僅限領隊變更集合點');
+    if (broadcast && !canEditGroupData()) return toast('🔒 領隊已鎖定集合點變更');
 
     state.targetPos = { lat, lng };
     state.targetName = name || '集合點';
@@ -2683,7 +2841,7 @@
   }
 
   function clearTargetPos(broadcast) {
-    if (broadcast && !canEditGroupData()) return toast('🔒 目前僅限領隊變更集合點');
+    if (broadcast && !canEditGroupData()) return toast('🔒 領隊已鎖定集合點變更');
     state.targetPos = null;
     state.targetName = '集合點';
     state.targetNote = '';
@@ -2982,11 +3140,11 @@
         try {
           const c = JSON.parse(payload);
           if (c && c.type === 'group_control') {
-            if (typeof c.allowMemberEdit === 'boolean' && c.allowMemberEdit !== state.allowMemberEdit) {
-              state.allowMemberEdit = c.allowMemberEdit;
+            if (typeof c.isLocked === 'boolean' && c.isLocked !== state.isLocked) {
+              state.isLocked = c.isLocked;
               updateLockUI();
               if (c.senderId !== state.id) {
-                toast(state.allowMemberEdit ? '✏️ 領隊已開放「允許團員編輯」行程與集合點' : '🔒 領隊已關閉團員編輯，恢復僅限領隊編輯');
+                toast(state.isLocked ? '🔒 領隊已鎖定行程與集合點編輯' : '🔓 領隊已解除行程鎖定');
               }
             }
             if (c.activeRollcallId !== state.activeRollcallId) {
@@ -3013,7 +3171,7 @@
             const incomingTime = t.updatedAt || 1;
             if (incomingTime >= state.itineraryUpdatedAt || state.itinerary.length === 0) {
               const hadEmpty = state.itinerary.length === 0 && t.list.length > 0;
-              state.itinerary = t.list;
+              state.itinerary = t.list.map(item => ({ ...item, expanded: false }));
               state.itineraryUpdatedAt = incomingTime;
               saveLocalCache();
               renderItineraryList();
@@ -3123,7 +3281,6 @@
     state.code = code;
     state.nickname = nick;
     state.isLeader = isLeader;
-    state.allowMemberEdit = false;
     state.topic = TOPIC_PREFIX + safeCode;
     state.targetTopic = TOPIC_PREFIX + safeCode + '/target';
     state.itineraryTopic = TOPIC_PREFIX + safeCode + '/itinerary';
@@ -3134,17 +3291,16 @@
     if (state.isLeader) {
       $('#leaderChip').classList.remove('hidden');
       $('#leaderPanelBtn').classList.remove('hidden');
-      $('#lockIndicatorChip').style.cursor = 'pointer';
     }
 
     $('#joinScreen').classList.add('hidden');
     $('#mapScreen').classList.remove('hidden');
 
-    state.joined = true;
     loadLocalCache();
     loadPrivateParkingStorage();
     updateLockUI();
 
+    state.joined = true;
     initBatteryMonitor();
     setupVoiceRecognition();
     startGeo();
@@ -3218,13 +3374,15 @@
   };
   $('#leaderPanelBtn').addEventListener('click', openLeaderModal);
   $('#leaderChip').addEventListener('click', openLeaderModal);
-  $('#lockIndicatorChip').addEventListener('click', () => {
-    if (state.isLeader) openLeaderModal();
-  });
   $('#closeLeaderModal').addEventListener('click', () => $('#leaderModal').classList.add('hidden'));
 
-  $('#leaderMemberEditToggle').addEventListener('change', e => setAllowMemberEdit(e.target.checked));
-  $('#itineraryMemberEditToggle').addEventListener('change', e => setAllowMemberEdit(e.target.checked));
+  $('#toggleLockBtn').addEventListener('click', () => {
+    if (!state.isLeader) return;
+    state.isLocked = !state.isLocked;
+    updateLockUI();
+    broadcastControlState(true);
+    toast(state.isLocked ? '🔒 已鎖定行程與集合點' : '🔓 已開放全體編輯');
+  });
 
   $('#startRollcallBtn').addEventListener('click', () => {
     if (!state.isLeader) return;
@@ -3262,11 +3420,20 @@
     $('#addStopBox').classList.add('hidden');
   });
   $('#addStopToggleBtn').addEventListener('click', () => {
-    if (!canEditGroupData()) return toast('🔒 目前僅限領隊編輯行程');
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
     const box = $('#addStopBox');
     box.classList.toggle('hidden');
-    if (!box.classList.contains('hidden')) $('#itinerarySearchInput').focus();
+    if (!box.classList.contains('hidden')) $('#quickStopNameInput').focus();
   });
+  $('#checkInStopBtn').addEventListener('click', handleCheckInForStop);
+  $('#photoPickStopBtn').addEventListener('click', () => {
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
+    $('#photoStopInput').click();
+  });
+  $('#photoStopInput').addEventListener('change', handlePhotoSelectedForStop);
+  $('#quickStopAddBtn').addEventListener('click', handleConfirmQuickStop);
+  $('#toggleAllItineraryBtn').addEventListener('click', toggleAllItineraryExpand);
+
   $('#itinerarySearchSubmit').addEventListener('click', () => searchItineraryLocation($('#itinerarySearchInput').value));
   $('#itinerarySearchInput').addEventListener('keydown', e => {
     if (e.key === 'Enter') searchItineraryLocation($('#itinerarySearchInput').value);
@@ -3323,3 +3490,4 @@
 </script>
 </body>
 </html>
+```[cite: 1]
