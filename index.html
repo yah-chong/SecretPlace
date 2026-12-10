@@ -134,6 +134,35 @@
     100%{border-color:#ffeb3b;box-shadow:0 0 44px rgba(255, 235, 59, 0.9);}
   }
 
+  /* ---------- 刪除行程站點二次確認彈窗 ---------- */
+  #deleteConfirmModal{
+    position:fixed;inset:0;z-index:3550;background:rgba(0,0,0,0.88);
+    display:flex;align-items:center;justify-content:center;padding:18px;
+  }
+  .del-confirm-card{
+    background:#1a0d0d;border:3px solid #ff5252;border-radius:20px;
+    padding:24px 20px;max-width:420px;width:100%;text-align:center;
+    box-shadow:0 12px 36px rgba(0,0,0,0.95);
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .del-confirm-target{
+    background:#2b1111;border:2px solid #ff8a80;border-radius:12px;
+    padding:12px;font-size:20px;font-weight:900;color:#ffeb3b;
+    line-height:1.4;word-break:break-word;
+  }
+  .del-confirm-btns{display:flex;gap:10px;margin-top:4px;}
+  .del-cancel-btn{
+    flex:1;padding:16px;border-radius:12px;border:2px solid #777;
+    background:#2b2b2b;color:#fff;font-size:19px;font-weight:900;cursor:pointer;
+  }
+  .del-cancel-btn:active{background:#444;}
+  .del-ok-btn{
+    flex:1.2;padding:16px;border-radius:12px;border:none;
+    background:#ff1744;color:#fff;font-size:19px;font-weight:900;cursor:pointer;
+    box-shadow:0 4px 14px rgba(255,23,68,0.45);
+  }
+  .del-ok-btn:active{transform:scale(0.96);background:#d50000;}
+
   /* ---------- 地圖點選新增站點提示與選單 ---------- */
   #mapPickBanner{
     position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));
@@ -692,6 +721,20 @@
     </div>
   </div>
 
+  <!-- 刪除行程站點二次確認彈窗 -->
+  <div id="deleteConfirmModal" class="hidden">
+    <div class="del-confirm-card">
+      <div style="font-size:44px;">🗑️</div>
+      <h3 style="margin:0;font-size:23px;color:#ff8a80;font-weight:900;">確定要刪除此行程站點？</h3>
+      <div class="del-confirm-target" id="deleteConfirmStopName">第 1 站：站點名稱</div>
+      <p style="margin:0;font-size:16px;color:#ddd;line-height:1.5;">刪除後將會同步從所有團員的行程清單中移除。</p>
+      <div class="del-confirm-btns">
+        <button type="button" id="cancelDeleteStopBtn" class="del-cancel-btn">取消保留</button>
+        <button type="button" id="confirmDeleteStopBtn" class="del-ok-btn">確定刪除</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 地圖點選新增站點提示橫幅 -->
   <div id="mapPickBanner" class="hidden">
     <div class="map-pick-text">
@@ -1034,7 +1077,8 @@
     pickedMapCoord: null,
     poiSearchToken: 0,
     sosAlarmActive: false,
-    sosAlertPeerId: null
+    sosAlertPeerId: null,
+    pendingDeleteStopIdx: null
   };
   const peers = new Map();
 
@@ -2324,7 +2368,7 @@
         const delBtn = document.createElement('button');
         delBtn.className = 'itinerary-del-btn';
         delBtn.textContent = '刪除';
-        delBtn.addEventListener('click', () => removeItineraryStop(idx));
+        delBtn.addEventListener('click', () => requestRemoveItineraryStop(idx));
 
         actionsEl.append(upBtn, downBtn, setBtn, delBtn);
       } else {
@@ -2378,15 +2422,38 @@
     focusTarget();
   }
 
-  function removeItineraryStop(idx) {
+  function requestRemoveItineraryStop(idx) {
     if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
+    const stop = state.itinerary[idx];
+    if (!stop) return;
+    state.pendingDeleteStopIdx = idx;
+    $('#deleteConfirmStopName').textContent = `第 ${idx + 1} 站：${stop.name}`;
+    $('#deleteConfirmModal').classList.remove('hidden');
+  }
+
+  function executeRemoveItineraryStop(idx) {
+    if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
+    if (idx == null || idx < 0 || idx >= state.itinerary.length) return;
+    const removedName = state.itinerary[idx].name;
     state.itinerary.splice(idx, 1);
     state.itineraryUpdatedAt = Date.now();
     saveLocalCache();
     broadcastItinerary(true);
     renderItineraryList();
-    toast('已移除該行程站點');
+    toast(`🗑️ 已移除「${removedName}」`);
   }
+
+  $('#cancelDeleteStopBtn').addEventListener('click', () => {
+    state.pendingDeleteStopIdx = null;
+    $('#deleteConfirmModal').classList.add('hidden');
+  });
+
+  $('#confirmDeleteStopBtn').addEventListener('click', () => {
+    const idx = state.pendingDeleteStopIdx;
+    state.pendingDeleteStopIdx = null;
+    $('#deleteConfirmModal').classList.add('hidden');
+    executeRemoveItineraryStop(idx);
+  });
 
   function addItineraryStop(name, lat, lng, note) {
     if (!canEditGroupData()) return toast('🔒 領隊已鎖定行程編輯');
