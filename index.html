@@ -340,7 +340,7 @@
     background:#1e293b;color:#e2e8f0;font-size:14px;font-weight:900;cursor:pointer;
   }
 
-  /* ---------- 行程清單卡片（維持原版格式） ---------- */
+  /* ---------- 行程清單卡片（備註按鈕移至距離左側） ---------- */
   .itinerary-list-container{
     flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
     display:flex;flex-direction:column;gap:10px;
@@ -360,8 +360,11 @@
     display:inline-block;background:#ff9100;color:#000;font-size:14px;font-weight:900;
     padding:2px 8px;border-radius:6px;vertical-align:middle;margin-left:6px;
   }
+  .itinerary-meta-row{
+    display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+  }
   .itinerary-bottom-row{
-    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;
     margin-top:2px;
   }
   .itinerary-dist{color:#00e676;font-size:16px;font-weight:900;}
@@ -375,8 +378,8 @@
   .itinerary-move-btn:not(:disabled):active{background:#444;}
   .itinerary-edit-btn{
     background:#1f2a38;color:#82b1ff;border:1.5px solid #448aff;
-    padding:8px 10px;border-radius:8px;font-size:15px;font-weight:900;
-    cursor:pointer;white-space:nowrap;
+    padding:6px 10px;border-radius:8px;font-size:15px;font-weight:900;
+    cursor:pointer;white-space:nowrap;line-height:1.2;
   }
   .itinerary-edit-btn:active{background:#2c3e50;}
   .itinerary-set-btn{
@@ -2280,14 +2283,25 @@
           第 ${idx + 1} 站：${esc(stop.name)}${isActive ? '<span class="active-badge">集合中</span>' : ''}
         </div>
         ${noteHtml}
-        <div class="itinerary-bottom-row">
+        <div class="itinerary-meta-row">
           <div class="itinerary-dist">${distText}</div>
+        </div>
+        <div class="itinerary-bottom-row">
           <div class="itinerary-actions"></div>
         </div>
       `;
 
+      const metaRowEl = card.querySelector('.itinerary-meta-row');
+      const distEl = card.querySelector('.itinerary-dist');
       const actionsEl = card.querySelector('.itinerary-actions');
+
       if (editable) {
+        const editBtn = document.createElement('button');
+        editBtn.className = 'itinerary-edit-btn';
+        editBtn.textContent = '✏️ 備註';
+        editBtn.addEventListener('click', () => editItineraryNote(idx));
+        metaRowEl.insertBefore(editBtn, distEl);
+
         const upBtn = document.createElement('button');
         upBtn.className = 'itinerary-move-btn';
         upBtn.textContent = '⬆️';
@@ -2302,11 +2316,6 @@
         downBtn.disabled = idx === state.itinerary.length - 1;
         downBtn.addEventListener('click', () => moveItineraryStop(idx, 1));
 
-        const editBtn = document.createElement('button');
-        editBtn.className = 'itinerary-edit-btn';
-        editBtn.textContent = '✏️ 備註';
-        editBtn.addEventListener('click', () => editItineraryNote(idx));
-
         const setBtn = document.createElement('button');
         setBtn.className = 'itinerary-set-btn';
         setBtn.textContent = '設集合點';
@@ -2317,7 +2326,7 @@
         delBtn.textContent = '刪除';
         delBtn.addEventListener('click', () => removeItineraryStop(idx));
 
-        actionsEl.append(upBtn, downBtn, editBtn, setBtn, delBtn);
+        actionsEl.append(upBtn, downBtn, setBtn, delBtn);
       } else {
         const navBtn = document.createElement('button');
         navBtn.className = 'itinerary-set-btn';
